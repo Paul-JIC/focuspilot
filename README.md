@@ -1,6 +1,8 @@
-# FocusPilot - ADHD Executive Function Assistant
+# FocusOS - Your ADHD Operating System
 
-An external executive function system designed specifically for managing ADHD. FocusPilot helps you stay focused, prioritize tasks, and make decisions without overwhelming your cognitive load.
+An external executive function system designed specifically for managing ADHD. FocusOS helps you stay focused, prioritize tasks, and make decisions without overwhelming your cognitive load.
+
+**Executive Function, Externalized.**
 
 ## ✨ Key Features
 
@@ -44,7 +46,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Daily Workflow
 
-1. **Start your day**: Open FocusPilot
+1. **Start your day**: Open FocusOS
 2. **Add 1-3 tasks**: More than 3 is overwhelming
 3. **Click "What should I do now?"**: AI picks your next action
 4. **Complete the task**: Mark it done
@@ -140,6 +142,6 @@ MIT
 
 ## 💡 Philosophy
 
-FocusPilot is built on the principle that **external structure replaces internal executive function**. Instead of trying to fix ADHD, we build systems that work *with* how ADHD brains operate.
+FocusOS is built on the principle that **external structure replaces internal executive function**. Instead of trying to fix ADHD, we build systems that work *with* how ADHD brains operate.
 
-**Simple. Focused. One thing at a time.**
+**Your brain runs on FocusOS. Simple. Focused. One thing at a time.**

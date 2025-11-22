@@ -208,7 +208,7 @@ export const useStore = create<AppStore>()(
       },
     }),
     {
-      name: 'focuspilot-storage',
+      name: 'focusos-storage',
       onRehydrateStorage: () => (state) => {
         state?.setHydrated(true);
       },

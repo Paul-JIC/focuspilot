@@ -23,7 +23,7 @@ export default function Home() {
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
           <Target className="h-12 w-12 mx-auto mb-4 text-primary animate-pulse" />
-          <p className="text-muted-foreground">Loading FocusPilot...</p>
+          <p className="text-muted-foreground">Loading FocusOS...</p>
         </div>
       </div>
     );
@@ -37,7 +37,7 @@ export default function Home() {
           <div className="flex items-center justify-between">
             <h1 className="text-2xl font-bold flex items-center gap-2">
               <Target className="h-6 w-6 text-primary" />
-              FocusPilot
+              FocusOS
             </h1>
             <div className="text-sm text-muted-foreground">
               {new Date().toLocaleDateString('en-US', {
@@ -78,7 +78,7 @@ export default function Home() {
 
           {/* Help Text */}
           <div className="bg-muted/50 rounded-lg p-6 text-sm text-muted-foreground">
-            <h3 className="font-semibold text-foreground mb-2">How FocusPilot Works:</h3>
+            <h3 className="font-semibold text-foreground mb-2">How FocusOS Works:</h3>
             <ul className="space-y-1 list-disc list-inside">
               <li><strong>One thing at a time:</strong> Max 3 tasks per day</li>
               <li><strong>"What should I do now?"</strong> - AI picks your next action based on energy, time, and priorities</li>
@@ -102,7 +102,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="mt-12 pb-6 text-center text-sm text-muted-foreground">
-        <p>FocusPilot - Your ADHD Executive Function Assistant</p>
+        <p>FocusOS - Your ADHD Operating System</p>
       </footer>
     </main>
   );

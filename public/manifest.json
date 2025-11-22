@@ -1,7 +1,7 @@
 {
-  "name": "FocusPilot",
-  "short_name": "FocusPilot",
-  "description": "ADHD Executive Function Assistant",
+  "name": "FocusOS",
+  "short_name": "FocusOS",
+  "description": "Your ADHD Operating System - Executive Function, Externalized",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
