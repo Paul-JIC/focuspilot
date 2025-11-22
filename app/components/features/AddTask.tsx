@@ -5,10 +5,11 @@ import { Plus } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from '../ui/Card';
 import { Input, TextArea } from '../ui/Input';
 import { Button } from '../ui/Button';
+import { VoiceInput } from '../ui/VoiceInput';
 import { useStore } from '@/app/store';
 import type { TaskCategory, Priority, EnergyLevel } from '@/app/types';
+import { DEFAULT_CATEGORIES } from '@/app/types';
 
-const categories: TaskCategory[] = ['family', 'business', 'factory', 'joineryos', 'health'];
 const priorities: Priority[] = ['high', 'medium', 'low'];
 const energyLevels: EnergyLevel[] = ['high', 'low'];
 
@@ -19,10 +20,26 @@ export function AddTask() {
   const [category, setCategory] = useState<TaskCategory>('business');
   const [priority, setPriority] = useState<Priority>('medium');
   const [energyRequired, setEnergyRequired] = useState<EnergyLevel>('high');
-  const { addTask, getTodaysTasks } = useStore();
+  const [voiceError, setVoiceError] = useState<string | null>(null);
+  const { addTask, getTodaysTasks, userContext } = useStore();
 
   const todaysTasks = getTodaysTasks();
   const canAddMore = todaysTasks.length < 3;
+
+  // Combine default and custom categories
+  const allCategories = [
+    ...DEFAULT_CATEGORIES,
+    ...(userContext.customCategories || [])
+  ];
+
+  const handleVoiceTranscript = (transcript: string) => {
+    setText(transcript);
+    setVoiceError(null);
+  };
+
+  const handleVoiceError = (error: string) => {
+    setVoiceError(error);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,6 +56,7 @@ export function AddTask() {
 
     setText('');
     setNotes('');
+    setVoiceError(null);
     setIsAdding(false);
   };
 
@@ -68,12 +86,26 @@ export function AddTask() {
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <Input
-            placeholder="What needs to be done?"
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            autoFocus
-          />
+          {/* Task input with voice */}
+          <div className="space-y-2">
+            <div className="flex gap-2">
+              <Input
+                placeholder="What needs to be done?"
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                autoFocus
+                className="flex-1"
+              />
+              <VoiceInput
+                onTranscript={handleVoiceTranscript}
+                onError={handleVoiceError}
+                buttonSize="md"
+              />
+            </div>
+            {voiceError && (
+              <p className="text-sm text-red-500">{voiceError}</p>
+            )}
+          </div>
 
           <TextArea
             placeholder="Notes (optional)..."
@@ -86,7 +118,7 @@ export function AddTask() {
           <div>
             <label className="text-sm font-medium mb-2 block">Category</label>
             <div className="flex flex-wrap gap-2">
-              {categories.map((cat) => (
+              {allCategories.map((cat: string) => (
                 <button
                   key={cat}
                   type="button"

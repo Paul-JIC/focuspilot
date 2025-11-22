@@ -3,7 +3,9 @@
  * Core data models for ADHD executive function management
  */
 
-export type TaskCategory = 'family' | 'business' | 'factory' | 'joineryos' | 'health';
+// Default categories - users can add custom ones
+export const DEFAULT_CATEGORIES = ['family', 'business', 'factory', 'joineryos', 'health'] as const;
+export type TaskCategory = string; // Now supports custom categories
 export type Priority = 'high' | 'medium' | 'low';
 export type EnergyLevel = 'high' | 'low';
 export type TaskStatus = 'pending' | 'done';
@@ -45,6 +47,7 @@ export interface ActiveModule {
 
 export interface UserContext {
   priorities: string[];
+  customCategories: string[]; // User-defined categories beyond defaults
   workHours: {
     start: string; // HH:mm format
     end: string;

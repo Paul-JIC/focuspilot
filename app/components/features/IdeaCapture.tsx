@@ -5,15 +5,31 @@ import { Lightbulb } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from '../ui/Card';
 import { Input } from '../ui/Input';
 import { Button } from '../ui/Button';
+import { VoiceInput } from '../ui/VoiceInput';
 import { useStore } from '@/app/store';
 import type { TaskCategory } from '@/app/types';
-
-const categories: TaskCategory[] = ['family', 'business', 'factory', 'joineryos', 'health'];
+import { DEFAULT_CATEGORIES } from '@/app/types';
 
 export function IdeaCapture() {
   const [idea, setIdea] = useState('');
   const [category, setCategory] = useState<TaskCategory | undefined>();
-  const { addIdea } = useStore();
+  const [voiceError, setVoiceError] = useState<string | null>(null);
+  const { addIdea, userContext } = useStore();
+
+  // Combine default and custom categories
+  const allCategories = [
+    ...DEFAULT_CATEGORIES,
+    ...(userContext.customCategories || [])
+  ];
+
+  const handleVoiceTranscript = (transcript: string) => {
+    setIdea(transcript);
+    setVoiceError(null);
+  };
+
+  const handleVoiceError = (error: string) => {
+    setVoiceError(error);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,15 +50,28 @@ export function IdeaCapture() {
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-3">
-          <Input
-            placeholder="Quick idea... (we'll review it later)"
-            value={idea}
-            onChange={(e) => setIdea(e.target.value)}
-            className="text-base"
-          />
+          {/* Idea input with voice */}
+          <div className="space-y-2">
+            <div className="flex gap-2">
+              <Input
+                placeholder="Quick idea... (we'll review it later)"
+                value={idea}
+                onChange={(e) => setIdea(e.target.value)}
+                className="text-base flex-1"
+              />
+              <VoiceInput
+                onTranscript={handleVoiceTranscript}
+                onError={handleVoiceError}
+                buttonSize="sm"
+              />
+            </div>
+            {voiceError && (
+              <p className="text-xs text-red-500">{voiceError}</p>
+            )}
+          </div>
 
           <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => (
+            {allCategories.map((cat: string) => (
               <button
                 key={cat}
                 type="button"

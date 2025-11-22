@@ -29,6 +29,7 @@ export const useStore = create<AppStore>()(
       // User context with sensible defaults
       userContext: {
         priorities: [],
+        customCategories: [], // User can add custom categories beyond defaults
         workHours: { start: '09:00', end: '17:00' },
         familyTime: { start: '18:00', end: '21:00' },
         overwhelmMode: false,
