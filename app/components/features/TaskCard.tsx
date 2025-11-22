@@ -1,0 +1,73 @@
+'use client';
+
+import React from 'react';
+import { Check, Trash2 } from 'lucide-react';
+import { Card, CardContent } from '../ui/Card';
+import { Button } from '../ui/Button';
+import { Badge } from '../ui/Badge';
+import type { Task } from '@/app/types';
+import { formatRelativeTime } from '@/app/lib/utils';
+import { useStore } from '@/app/store';
+
+interface TaskCardProps {
+  task: Task;
+}
+
+export function TaskCard({ task }: TaskCardProps) {
+  const { completeTask, deleteTask } = useStore();
+
+  return (
+    <Card className="hover:shadow-md transition-shadow">
+      <CardContent>
+        <div className="flex items-start gap-3">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => completeTask(task.id)}
+            className="mt-1 p-1 h-8 w-8"
+            title="Complete task"
+          >
+            <Check className="h-5 w-5" />
+          </Button>
+
+          <div className="flex-1 min-w-0">
+            <div className="flex flex-wrap gap-2 mb-2">
+              <Badge variant="priority" priority={task.priority}>
+                {task.priority}
+              </Badge>
+              <Badge variant="category" category={task.category}>
+                {task.category}
+              </Badge>
+              <Badge variant="energy" energy={task.energyRequired}>
+                {task.energyRequired} energy
+              </Badge>
+            </div>
+
+            <p className="text-base font-medium mb-1">{task.text}</p>
+
+            {task.notes && (
+              <p className="text-sm text-muted-foreground mb-2">{task.notes}</p>
+            )}
+
+            <div className="flex items-center gap-3 text-xs text-muted-foreground">
+              <span>{formatRelativeTime(task.createdAt)}</span>
+              {task.deadline && (
+                <span>Due: {new Date(task.deadline).toLocaleDateString()}</span>
+              )}
+            </div>
+          </div>
+
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => deleteTask(task.id)}
+            className="mt-1 p-1 h-8 w-8 text-destructive hover:bg-destructive/10"
+            title="Delete task"
+          >
+            <Trash2 className="h-4 w-4" />
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
