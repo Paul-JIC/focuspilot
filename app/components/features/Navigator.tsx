@@ -4,11 +4,11 @@ import React, { useState } from 'react';
 import { Compass, Loader2 } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from '../ui/Card';
 import { Button } from '../ui/Button';
-import { useStore } from '@/app/store';
+import { useSupabaseStore } from '@/app/store/supabase-store';
 import type { NavigatorResponse, EnergyLevel } from '@/app/types';
 
 export function Navigator() {
-  const { tasks, userContext } = useStore();
+  const { tasks, userContext } = useSupabaseStore();
   const [loading, setLoading] = useState(false);
   const [response, setResponse] = useState<NavigatorResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -46,56 +46,55 @@ export function Navigator() {
   };
 
   return (
-    <Card className="border-primary border-2">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Compass className="h-6 w-6 text-primary" />
-          What should I do now?
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
+    <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-primary/10">
+      <CardContent className="pt-6">
         <div className="space-y-4">
-          {/* Energy level selector */}
-          <div className="flex gap-2">
-            <span className="text-sm font-medium">My energy:</span>
+          {/* Title */}
+          <div className="flex items-center justify-center gap-2 mb-1">
+            <Compass className="h-6 w-6 text-primary" />
+            <h2 className="text-xl font-bold text-center">What should I do now?</h2>
+          </div>
+
+          {/* Energy level selector - Bigger touch targets */}
+          <div className="flex items-center justify-center gap-3">
+            <span className="text-sm font-medium text-muted-foreground">Energy:</span>
             <button
               onClick={() => setCurrentEnergy('high')}
-              className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
+              className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all min-w-[80px] touch-target ${
                 currentEnergy === 'high'
-                  ? 'bg-energy-high/20 text-energy-high border border-energy-high'
-                  : 'bg-secondary text-secondary-foreground'
+                  ? 'bg-green-500 text-white shadow-md scale-105'
+                  : 'bg-muted text-muted-foreground hover:bg-muted/80'
               }`}
             >
-              High
+              ⚡ High
             </button>
             <button
               onClick={() => setCurrentEnergy('low')}
-              className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
+              className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all min-w-[80px] touch-target ${
                 currentEnergy === 'low'
-                  ? 'bg-energy-low/20 text-energy-low border border-energy-low'
-                  : 'bg-secondary text-secondary-foreground'
+                  ? 'bg-orange-500 text-white shadow-md scale-105'
+                  : 'bg-muted text-muted-foreground hover:bg-muted/80'
               }`}
             >
-              Low
+              🔋 Low
             </button>
           </div>
 
-          {/* Main button */}
+          {/* Main button - Larger and more prominent */}
           <Button
             variant="primary"
-            size="lg"
             onClick={handleNavigate}
             disabled={loading}
-            className="w-full"
+            className="w-full h-14 text-lg font-semibold shadow-lg hover:shadow-xl transition-all"
           >
             {loading ? (
               <>
-                <Loader2 className="h-5 w-5 mr-2 animate-spin" />
+                <Loader2 className="h-6 w-6 mr-2 animate-spin" />
                 Thinking...
               </>
             ) : (
               <>
-                <Compass className="h-5 w-5 mr-2" />
+                <Compass className="h-6 w-6 mr-2" />
                 Tell me what to do
               </>
             )}

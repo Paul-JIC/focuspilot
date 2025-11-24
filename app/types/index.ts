@@ -21,6 +21,9 @@ export interface Task {
   completedAt?: Date;
   deadline?: Date;
   notes?: string;
+  estimatedMinutes?: number;
+  matrixQuadrant?: string;
+  substeps?: any[];
 }
 
 export interface Idea {
@@ -114,7 +117,7 @@ export interface IdeaStore {
 export interface ModuleStore {
   activeModule: ActiveModule | null;
   modules: ActiveModule[];
-  startModule: (name: string, notes: string) => boolean; // Returns false if module already active
+  startModule: (name: string, notes: string) => Promise<boolean>; // Returns false if module already active
   parkModule: (id: string) => void;
   completeModule: (id: string) => void;
   canStartNewModule: () => boolean;

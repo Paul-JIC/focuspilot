@@ -20,7 +20,7 @@ export function VoiceInput({
   onTranscript,
   onError,
   buttonSize = 'md',
-  className = ''
+  className = '',
 }: VoiceInputProps) {
   const [isListening, setIsListening] = useState(false);
   const [isSupported, setIsSupported] = useState(false);
@@ -30,8 +30,7 @@ export function VoiceInput({
     // Check for Web Speech API support
     if (typeof window !== 'undefined') {
       const SpeechRecognition =
-        (window as any).SpeechRecognition ||
-        (window as any).webkitSpeechRecognition;
+        (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
 
       if (SpeechRecognition) {
         setIsSupported(true);
@@ -58,8 +57,8 @@ export function VoiceInput({
               event.error === 'no-speech'
                 ? 'No speech detected. Please try again.'
                 : event.error === 'not-allowed'
-                ? 'Microphone access denied. Please allow microphone access.'
-                : 'Voice recognition error. Please try again.';
+                  ? 'Microphone access denied. Please allow microphone access.'
+                  : 'Voice recognition error. Please try again.';
             onError(errorMessage);
           }
         };
@@ -99,7 +98,7 @@ export function VoiceInput({
   return (
     <Button
       onClick={toggleListening}
-      variant={isListening ? 'primary' : 'outline'}
+      variant={isListening ? 'primary' : 'secondary'}
       size={buttonSize}
       className={className}
       title={isListening ? 'Stop recording' : 'Start voice input'}

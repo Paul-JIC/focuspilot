@@ -1,0 +1,28 @@
+# Dependencies
+node_modules
+
+# Build outputs
+.next
+out
+build
+dist
+
+# Cache
+.cache
+.turbo
+
+# Logs
+*.log
+
+# Environment
+.env*
+!.env.example
+
+# Database
+supabase/.branches
+supabase/.temp
+
+# Misc
+.DS_Store
+*.pem
+coverage

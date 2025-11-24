@@ -6,7 +6,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '../ui/Card';
 import { Input, TextArea } from '../ui/Input';
 import { Button } from '../ui/Button';
 import { VoiceInput } from '../ui/VoiceInput';
-import { useStore } from '@/app/store';
+import { useSupabaseStore } from '@/app/store/supabase-store';
 import type { TaskCategory, Priority, EnergyLevel } from '@/app/types';
 import { DEFAULT_CATEGORIES } from '@/app/types';
 
@@ -21,16 +21,13 @@ export function AddTask() {
   const [priority, setPriority] = useState<Priority>('medium');
   const [energyRequired, setEnergyRequired] = useState<EnergyLevel>('high');
   const [voiceError, setVoiceError] = useState<string | null>(null);
-  const { addTask, getTodaysTasks, userContext } = useStore();
+  const { addTask, getTodaysTasks, userContext } = useSupabaseStore();
 
   const todaysTasks = getTodaysTasks();
   const canAddMore = todaysTasks.length < 3;
 
   // Combine default and custom categories
-  const allCategories = [
-    ...DEFAULT_CATEGORIES,
-    ...(userContext.customCategories || [])
-  ];
+  const allCategories = [...DEFAULT_CATEGORIES, ...(userContext.customCategories || [])];
 
   const handleVoiceTranscript = (transcript: string) => {
     setText(transcript);
@@ -62,20 +59,15 @@ export function AddTask() {
 
   if (!isAdding) {
     return (
-      <Card>
-        <CardContent>
-          <Button
-            variant="primary"
-            size="lg"
-            onClick={() => setIsAdding(true)}
-            disabled={!canAddMore}
-            className="w-full"
-          >
-            <Plus className="h-5 w-5 mr-2" />
-            {canAddMore ? 'Add Task' : 'Daily limit reached (3 tasks)'}
-          </Button>
-        </CardContent>
-      </Card>
+      <Button
+        variant="primary"
+        onClick={() => setIsAdding(true)}
+        disabled={!canAddMore}
+        className="w-full h-14 text-lg font-semibold shadow-lg"
+      >
+        <Plus className="h-6 w-6 mr-2" />
+        {canAddMore ? 'Add New Task' : 'Daily limit reached (3/3)'}
+      </Button>
     );
   }
 
@@ -102,9 +94,7 @@ export function AddTask() {
                 buttonSize="md"
               />
             </div>
-            {voiceError && (
-              <p className="text-sm text-red-500">{voiceError}</p>
-            )}
+            {voiceError && <p className="text-sm text-red-500">{voiceError}</p>}
           </div>
 
           <TextArea
@@ -123,9 +113,9 @@ export function AddTask() {
                   key={cat}
                   type="button"
                   onClick={() => setCategory(cat)}
-                  className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
+                  className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all min-w-[80px] ${
                     category === cat
-                      ? 'bg-primary text-primary-foreground'
+                      ? 'bg-primary text-primary-foreground shadow-md scale-105'
                       : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'
                   }`}
                 >
@@ -144,9 +134,9 @@ export function AddTask() {
                   key={p}
                   type="button"
                   onClick={() => setPriority(p)}
-                  className={`flex-1 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                  className={`flex-1 px-4 py-3 rounded-lg text-sm font-semibold transition-all ${
                     priority === p
-                      ? 'bg-primary text-primary-foreground'
+                      ? 'bg-primary text-primary-foreground shadow-md scale-105'
                       : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'
                   }`}
                 >
@@ -165,27 +155,28 @@ export function AddTask() {
                   key={e}
                   type="button"
                   onClick={() => setEnergyRequired(e)}
-                  className={`flex-1 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                  className={`flex-1 px-4 py-3 rounded-lg text-sm font-semibold transition-all ${
                     energyRequired === e
-                      ? 'bg-primary text-primary-foreground'
+                      ? 'bg-primary text-primary-foreground shadow-md scale-105'
                       : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'
                   }`}
                 >
-                  {e}
+                  {e === 'high' ? '⚡ High' : '🔋 Low'}
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="flex gap-2 pt-2">
+          <div className="flex gap-3 pt-2">
             <Button
               type="button"
               variant="secondary"
               onClick={() => setIsAdding(false)}
+              className="px-6"
             >
               Cancel
             </Button>
-            <Button type="submit" variant="primary" className="flex-1">
+            <Button type="submit" variant="primary" className="flex-1 h-12 text-base font-semibold">
               Add Task
             </Button>
           </div>

@@ -6,7 +6,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '../ui/Card';
 import { Input } from '../ui/Input';
 import { Button } from '../ui/Button';
 import { VoiceInput } from '../ui/VoiceInput';
-import { useStore } from '@/app/store';
+import { useSupabaseStore } from '@/app/store/supabase-store';
 import type { TaskCategory } from '@/app/types';
 import { DEFAULT_CATEGORIES } from '@/app/types';
 
@@ -14,13 +14,10 @@ export function IdeaCapture() {
   const [idea, setIdea] = useState('');
   const [category, setCategory] = useState<TaskCategory | undefined>();
   const [voiceError, setVoiceError] = useState<string | null>(null);
-  const { addIdea, userContext } = useStore();
+  const { addIdea, userContext } = useSupabaseStore();
 
   // Combine default and custom categories
-  const allCategories = [
-    ...DEFAULT_CATEGORIES,
-    ...(userContext.customCategories || [])
-  ];
+  const allCategories = [...DEFAULT_CATEGORIES, ...(userContext.customCategories || [])];
 
   const handleVoiceTranscript = (transcript: string) => {
     setIdea(transcript);
@@ -41,11 +38,11 @@ export function IdeaCapture() {
   };
 
   return (
-    <Card>
+    <Card className="border-yellow-200 dark:border-yellow-800 bg-gradient-to-br from-yellow-50/50 to-amber-50/50 dark:from-yellow-900/10 dark:to-amber-900/10">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Lightbulb className="h-5 w-5" />
-          Idea Parking Lot
+          <Lightbulb className="h-5 w-5 text-yellow-600 dark:text-yellow-500" />
+          💡 Idea Parking Lot
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -57,17 +54,15 @@ export function IdeaCapture() {
                 placeholder="Quick idea... (we'll review it later)"
                 value={idea}
                 onChange={(e) => setIdea(e.target.value)}
-                className="text-base flex-1"
+                className="text-base flex-1 h-12"
               />
               <VoiceInput
                 onTranscript={handleVoiceTranscript}
                 onError={handleVoiceError}
-                buttonSize="sm"
+                buttonSize="md"
               />
             </div>
-            {voiceError && (
-              <p className="text-xs text-red-500">{voiceError}</p>
-            )}
+            {voiceError && <p className="text-sm text-red-500">{voiceError}</p>}
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -76,9 +71,9 @@ export function IdeaCapture() {
                 key={cat}
                 type="button"
                 onClick={() => setCategory(category === cat ? undefined : cat)}
-                className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-all min-w-[80px] ${
                   category === cat
-                    ? 'bg-primary text-primary-foreground'
+                    ? 'bg-yellow-600 text-white shadow-md scale-105'
                     : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'
                 }`}
               >
@@ -87,8 +82,8 @@ export function IdeaCapture() {
             ))}
           </div>
 
-          <Button type="submit" variant="secondary" size="sm" className="w-full">
-            Park It
+          <Button type="submit" variant="secondary" className="w-full h-12 text-base font-semibold">
+            💾 Park It
           </Button>
         </form>
       </CardContent>

@@ -49,9 +49,7 @@ export const useStore = create<AppStore>()(
 
       updateTask: (id, updates) => {
         set((state) => ({
-          tasks: state.tasks.map((task) =>
-            task.id === id ? { ...task, ...updates } : task
-          ),
+          tasks: state.tasks.map((task) => (task.id === id ? { ...task, ...updates } : task)),
         }));
       },
 
@@ -64,9 +62,7 @@ export const useStore = create<AppStore>()(
       completeTask: (id) => {
         set((state) => ({
           tasks: state.tasks.map((task) =>
-            task.id === id
-              ? { ...task, status: 'done' as const, completedAt: new Date() }
-              : task
+            task.id === id ? { ...task, status: 'done' as const, completedAt: new Date() } : task
           ),
         }));
       },
@@ -113,9 +109,7 @@ export const useStore = create<AppStore>()(
 
       markReviewed: (id) => {
         set((state) => ({
-          ideas: state.ideas.map((idea) =>
-            idea.id === id ? { ...idea, reviewed: true } : idea
-          ),
+          ideas: state.ideas.map((idea) => (idea.id === id ? { ...idea, reviewed: true } : idea)),
         }));
       },
 
@@ -126,9 +120,7 @@ export const useStore = create<AppStore>()(
           addTask(taskData);
           set((state) => ({
             ideas: state.ideas.map((i) =>
-              i.id === id
-                ? { ...i, convertedToTask: true, reviewed: true }
-                : i
+              i.id === id ? { ...i, convertedToTask: true, reviewed: true } : i
             ),
           }));
         }
@@ -139,7 +131,7 @@ export const useStore = create<AppStore>()(
       },
 
       // Module management (One Active Module Rule)
-      startModule: (name, notes) => {
+      startModule: async (name, notes) => {
         if (get().activeModule !== null) {
           return false; // Cannot start new module when one is active
         }
@@ -165,9 +157,7 @@ export const useStore = create<AppStore>()(
         set((state) => ({
           activeModule: null,
           modules: state.modules.map((mod) =>
-            mod.id === id
-              ? { ...mod, status: 'parked' as const, parkedAt: new Date() }
-              : mod
+            mod.id === id ? { ...mod, status: 'parked' as const, parkedAt: new Date() } : mod
           ),
         }));
       },
@@ -176,9 +166,7 @@ export const useStore = create<AppStore>()(
         set((state) => ({
           activeModule: null,
           modules: state.modules.map((mod) =>
-            mod.id === id
-              ? { ...mod, status: 'completed' as const, completedAt: new Date() }
-              : mod
+            mod.id === id ? { ...mod, status: 'completed' as const, completedAt: new Date() } : mod
           ),
         }));
       },

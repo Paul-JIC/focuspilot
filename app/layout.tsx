@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
+import { SupabaseProvider } from './components/providers/SupabaseProvider';
 
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'FocusPilot - ADHD Executive Function Assistant',
-  description: 'Your external executive function system for managing ADHD',
-  manifest: '/manifest.json',
+  title: 'FocusOS - Your ADHD Operating System',
+  description: 'Executive Function, Externalized',
 };
 
 export const viewport: Viewport = {
@@ -17,15 +17,11 @@ export const viewport: Viewport = {
   themeColor: '#3B82F6',
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body className={inter.className}>
-        {children}
+        <SupabaseProvider>{children}</SupabaseProvider>
       </body>
     </html>
   );

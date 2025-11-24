@@ -6,11 +6,12 @@ import { DailyView } from './components/features/DailyView';
 import { AddTask } from './components/features/AddTask';
 import { IdeaCapture } from './components/features/IdeaCapture';
 import { ActiveModule } from './components/features/ActiveModule';
-import { useStore } from './store';
+import { useSupabaseStore } from './store/supabase-store';
+import { LogoutButton } from './components/ui/LogoutButton';
 import { Target } from 'lucide-react';
 
 export default function Home() {
-  const { hydrated, userContext } = useStore();
+  const { hydrated, userContext, user, loading } = useSupabaseStore();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -18,7 +19,7 @@ export default function Home() {
   }, []);
 
   // Prevent hydration mismatch
-  if (!mounted || !hydrated) {
+  if (!mounted || !hydrated || loading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
@@ -30,80 +31,58 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="bg-card border-b sticky top-0 z-10 shadow-sm">
-        <div className="container mx-auto px-4 py-4">
+    <main className="min-h-screen bg-gradient-to-b from-background to-muted/20 pb-24">
+      {/* Clean Mobile Header */}
+      <header className="bg-card/95 backdrop-blur-sm border-b sticky top-0 z-10">
+        <div className="px-4 sm:px-6 py-3">
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-bold flex items-center gap-2">
-              <Target className="h-6 w-6 text-primary" />
-              FocusOS
-            </h1>
-            <div className="text-sm text-muted-foreground">
-              {new Date().toLocaleDateString('en-US', {
-                weekday: 'short',
-                month: 'short',
-                day: 'numeric',
-              })}
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+                <Target className="h-5 w-5 text-primary" />
+              </div>
+              <div>
+                <h1 className="text-lg font-bold">FocusOS</h1>
+                <p className="text-xs text-muted-foreground">
+                  {new Date().toLocaleDateString('en-US', {
+                    weekday: 'short',
+                    month: 'short',
+                    day: 'numeric',
+                  })}
+                </p>
+              </div>
             </div>
+            <LogoutButton />
           </div>
         </div>
       </header>
 
-      {/* Main Content */}
-      <div className="container mx-auto px-4 py-6 max-w-4xl">
-        <div className="space-y-6">
+      {/* Main Content - Mobile Optimized */}
+      <div className="px-4 sm:px-6 py-4 sm:py-6 max-w-2xl mx-auto">
+        <div className="space-y-4">
           {/* Overwhelm mode banner */}
           {userContext.overwhelmMode && (
-            <div className="bg-yellow-100 dark:bg-yellow-900/20 border-2 border-yellow-500 rounded-lg p-4 text-center">
-              <p className="text-lg font-semibold">🧘 Overwhelm Mode Active</p>
-              <p className="text-sm">Taking it one simple step at a time</p>
+            <div className="bg-yellow-50 dark:bg-yellow-900/20 border-l-4 border-yellow-500 rounded-lg p-4">
+              <p className="font-semibold">🧘 Overwhelm Mode</p>
+              <p className="text-sm text-muted-foreground">One step at a time</p>
             </div>
           )}
 
-          {/* Primary Action: Navigator */}
+          {/* Primary Action: Navigator - More Prominent */}
           <Navigator />
+
+          {/* Today's Tasks - Higher Priority on Mobile */}
+          <DailyView />
 
           {/* Active Module Status */}
           <ActiveModule />
 
-          {/* Today's Tasks */}
-          <DailyView />
-
-          {/* Quick Actions */}
-          <div className="grid grid-cols-1 gap-6">
+          {/* Quick Actions - Tabs Instead of Stacked */}
+          <div className="space-y-4">
             <AddTask />
             <IdeaCapture />
           </div>
-
-          {/* Help Text */}
-          <div className="bg-muted/50 rounded-lg p-6 text-sm text-muted-foreground">
-            <h3 className="font-semibold text-foreground mb-2">How FocusOS Works:</h3>
-            <ul className="space-y-1 list-disc list-inside">
-              <li><strong>One thing at a time:</strong> Max 3 tasks per day</li>
-              <li><strong>"What should I do now?"</strong> - AI picks your next action based on energy, time, and priorities</li>
-              <li><strong>Idea Parking Lot:</strong> Capture ideas without derailing your focus</li>
-              <li><strong>One Active Module Rule:</strong> Only one JoineryOS project at a time</li>
-            </ul>
-            <p className="mt-3 text-xs">
-              Need to set up your OpenAI API key? Add it to <code className="bg-background px-1 rounded">.env.local</code> - get one from{' '}
-              <a
-                href="https://platform.openai.com/api-keys"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary hover:underline"
-              >
-                OpenAI Platform
-              </a>
-            </p>
-          </div>
         </div>
       </div>
-
-      {/* Footer */}
-      <footer className="mt-12 pb-6 text-center text-sm text-muted-foreground">
-        <p>FocusOS - Your ADHD Operating System</p>
-      </footer>
     </main>
   );
 }

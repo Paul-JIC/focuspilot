@@ -6,19 +6,20 @@ import { Card, CardHeader, CardTitle, CardContent } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';
 import { TextArea } from '../ui/Input';
-import { useStore } from '@/app/store';
+import { useSupabaseStore } from '@/app/store/supabase-store';
 import { formatRelativeTime } from '@/app/lib/utils';
 
 export function ActiveModule() {
-  const { activeModule, canStartNewModule, startModule, parkModule, completeModule } = useStore();
+  const { activeModule, canStartNewModule, startModule, parkModule, completeModule } =
+    useSupabaseStore();
   const [isCreating, setIsCreating] = useState(false);
   const [name, setName] = useState('');
   const [notes, setNotes] = useState('');
 
-  const handleStart = () => {
+  const handleStart = async () => {
     if (!name.trim()) return;
 
-    const success = startModule(name.trim(), notes.trim());
+    const success = await startModule(name.trim(), notes.trim());
     if (success) {
       setName('');
       setNotes('');
@@ -28,43 +29,43 @@ export function ActiveModule() {
 
   if (activeModule) {
     return (
-      <Card className="border-category-joineryos border-2">
+      <Card className="border-category-joineryos border-2 bg-gradient-to-br from-purple-50/50 to-blue-50/50 dark:from-purple-900/10 dark:to-blue-900/10">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <FolderOpen className="h-5 w-5 text-category-joineryos" />
-            Active JoineryOS Module
+            📂 Active JoineryOS Module
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="space-y-3">
+          <div className="space-y-4">
             <div>
-              <h4 className="font-semibold text-lg">{activeModule.name}</h4>
+              <h4 className="font-bold text-lg mb-1">{activeModule.name}</h4>
               <p className="text-sm text-muted-foreground">
                 Started {formatRelativeTime(activeModule.startedAt)}
               </p>
             </div>
 
             {activeModule.notes && (
-              <p className="text-sm bg-muted p-3 rounded-md">{activeModule.notes}</p>
+              <p className="text-sm bg-muted/50 p-3 rounded-lg leading-relaxed">
+                {activeModule.notes}
+              </p>
             )}
 
-            <div className="flex gap-2">
+            <div className="flex gap-3">
               <Button
                 variant="secondary"
-                size="sm"
                 onClick={() => parkModule(activeModule.id)}
-                className="flex-1"
+                className="flex-1 h-12"
               >
-                <Archive className="h-4 w-4 mr-1" />
+                <Archive className="h-5 w-5 mr-2" />
                 Park
               </Button>
               <Button
                 variant="primary"
-                size="sm"
                 onClick={() => completeModule(activeModule.id)}
-                className="flex-1"
+                className="flex-1 h-12"
               >
-                <CheckCircle className="h-4 w-4 mr-1" />
+                <CheckCircle className="h-5 w-5 mr-2" />
                 Complete
               </Button>
             </div>
@@ -93,23 +94,30 @@ export function ActiveModule() {
           <CardTitle>Start New JoineryOS Module</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="space-y-3">
+          <div className="space-y-4">
             <Input
               placeholder="Module name..."
               value={name}
               onChange={(e) => setName(e.target.value)}
+              className="h-12 text-base"
+              autoFocus
             />
             <TextArea
               placeholder="Notes (optional)..."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               rows={3}
+              className="text-base"
             />
-            <div className="flex gap-2">
-              <Button variant="secondary" size="sm" onClick={() => setIsCreating(false)}>
+            <div className="flex gap-3">
+              <Button variant="secondary" onClick={() => setIsCreating(false)} className="px-6">
                 Cancel
               </Button>
-              <Button variant="primary" size="sm" onClick={handleStart} className="flex-1">
+              <Button
+                variant="primary"
+                onClick={handleStart}
+                className="flex-1 h-12 text-base font-semibold"
+              >
                 Start Module
               </Button>
             </div>
@@ -120,13 +128,12 @@ export function ActiveModule() {
   }
 
   return (
-    <Card className="border-dashed">
-      <CardContent>
+    <Card className="border-dashed border-2">
+      <CardContent className="py-4">
         <Button
           variant="ghost"
-          size="lg"
           onClick={() => setIsCreating(true)}
-          className="w-full"
+          className="w-full h-14 text-base font-medium"
         >
           <FolderOpen className="h-5 w-5 mr-2" />
           Start New JoineryOS Module
